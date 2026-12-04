@@ -30,19 +30,13 @@
       "<strong>" + regions + " " + (regions === 1 ? "region" : "regions") + "</strong>.";
   }
 
-  // Determine dark mode
-  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
-  var tileUrl = isDark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-
-  var attribution =
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-
   var map = L.map("wineries-map", { scrollWheelZoom: false });
 
-  L.tileLayer(tileUrl, { maxZoom: 19, attribution: attribution }).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    className: "wineries-basemap",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
 
   // Wine-red circle markers
   var markerStyle = {
@@ -128,20 +122,6 @@
     m.marker.on("click", function () {
       m.marker.openPopup();
     });
-  });
-
-  // Swap tiles when theme toggles
-  document.addEventListener("themeChanged", function (e) {
-    var dark = e.detail && e.detail.theme === "dark";
-    var newUrl = dark
-      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-    map.eachLayer(function (layer) {
-      if (layer instanceof L.TileLayer) {
-        map.removeLayer(layer);
-      }
-    });
-    L.tileLayer(newUrl, { maxZoom: 19, attribution: attribution }).addTo(map);
   });
 
   // Table sort & filter

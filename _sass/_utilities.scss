@@ -458,6 +458,10 @@ nav[data-toggle="toc"] {
   width: 100%;
 }
 
+html[data-theme="dark"] .wineries-basemap {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9);
+}
+
 swiper-container {
   --swiper-navigation-color: var(--global-theme-color);
   --swiper-pagination-color: var(--global-theme-color);

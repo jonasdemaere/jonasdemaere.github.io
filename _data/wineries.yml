@@ -1376,6 +1376,13 @@
   lat: 38.569961
   lng: -122.5546964
 
+- name: "Fetzer Vineyards"
+  country: "United States"
+  region: "Mendocino, California"
+  date_visited: "2019-12"
+  lat: 38.99007
+  lng: -123.10095
+
 - name: "Casa Vinicola Luigi Cecchi e Figli"
   country: "Italy"
   region: "Chianti Classico DOCG"

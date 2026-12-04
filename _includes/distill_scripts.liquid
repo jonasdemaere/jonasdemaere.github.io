@@ -48,11 +48,7 @@
 
 {% if page.map %}
   <!-- Leaflet -->
-  <script
-    src="{{ site.third_party_libraries.leaflet.url.js }}"
-    integrity="{{ site.third_party_libraries.leaflet.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
+  <script src="{{ site.leaflet_path | append: '/leaflet.min.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/leaflet-setup.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 {% endif %}
 

@@ -179,6 +179,13 @@
   lat: 44.6131
   lng: 8.0153
 
+- name: "Le Cecche"
+  country: "Italy"
+  region: "Piemonte"
+  date_visited: "2011-09-09"
+  lat: 44.6983
+  lng: 8.0341
+
 - name: "I Fabbri"
   country: "Italy"
   region: "Chianti Classico DOCG"

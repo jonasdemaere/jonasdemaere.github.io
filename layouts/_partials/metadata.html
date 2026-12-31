@@ -44,6 +44,7 @@
 <meta name="twitter:site" content="@{{ $x }}">
 <meta name="twitter:creator" content="@{{ $x }}">
 <link rel="canonical" href="{{ $url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.Title }}" href="{{ "feed.xml" | absURL }}">
 {{- $person := dict "@type" "Person" "@id" "https://jonasdemaere.com/#jonas" "name" site.Title "url" site.Home.Permalink -}}
 {{- $ld := dict -}}
 {{- if $isPost -}}

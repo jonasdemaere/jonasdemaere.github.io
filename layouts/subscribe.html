@@ -1,0 +1,46 @@
+{{- /* Where the RSS icon leads: explains the feed, because /feed.xml itself is only readable by apps */ -}}
+{{ define "main" }}
+{{- $feed := "feed.xml" | absURL }}
+<div class="post subscribe">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="post-description">{{ .Description }}</p>
+  </header>
+  <article>
+    <p>This blog has an RSS feed. Add it to a reader app and new posts show up there automatically, with no email address or account on this site needed.</p>
+
+    <h2>Already use a reader?</h2>
+    <p>Copy this address into your app, or open it directly in one of these:</p>
+    <div class="feed-address">
+      <input type="text" class="form-control" id="feed-url" value="{{ $feed }}" aria-label="Feed address" readonly onfocus="this.select()">
+      <button type="button" class="btn btn-primary" id="copy-feed" aria-live="polite">Copy</button>
+    </div>
+    <p>
+      <a href="https://feedly.com/i/subscription/feed%2F{{ urlquery $feed }}" rel="external nofollow noopener" target="_blank">Add to Feedly</a>
+      &nbsp;|&nbsp;
+      <a href="https://www.inoreader.com/?add_feed={{ urlquery $feed }}" rel="external nofollow noopener" target="_blank">Add to Inoreader</a>
+      &nbsp;|&nbsp;
+      <a href="/feed.xml">View the raw feed</a>
+    </p>
+
+    <h2>New to RSS?</h2>
+    <p>A reader app collects new articles from the sites you choose in one place. Install one, such as <a href="https://feedly.com" rel="external nofollow noopener" target="_blank">Feedly</a>, <a href="https://www.inoreader.com" rel="external nofollow noopener" target="_blank">Inoreader</a> or <a href="https://netnewswire.com" rel="external nofollow noopener" target="_blank">NetNewsWire</a> (Mac and iPhone), then add the address above.</p>
+
+    <h2><a href="/blog/" style="color: inherit">latest posts</a></h2>
+    {{ partial "entry-table.html" (dict "pages" (first 5 (where site.RegularPages "Section" "blog").ByDate.Reverse)) }}
+  </article>
+</div>
+<script>
+  document.getElementById("copy-feed").addEventListener("click", async function () {
+    const input = document.getElementById("feed-url");
+    input.select();
+    try {
+      await navigator.clipboard.writeText(input.value);
+      this.textContent = "Copied";
+    } catch {
+      this.textContent = "Press Ctrl/⌘ C"; // copying is blocked; the address is selected
+    }
+    setTimeout(() => (this.textContent = "Copy"), 2500);
+  });
+</script>
+{{ end }}

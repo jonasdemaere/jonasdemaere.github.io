@@ -1008,6 +1008,26 @@ ul.task-list input[type=checkbox] {
   font-size: 0.8rem;
 }
 
+.subscribe h2 {
+  margin-top: 2rem;
+}
+.subscribe .feed-address {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 600px;
+  margin-bottom: 1rem;
+}
+.subscribe .feed-address .form-control {
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+.subscribe .feed-address .btn {
+  flex-shrink: 0;
+  margin: 0;
+}
+
 .wechat-modal {
   display: none;
   position: fixed;

@@ -25,11 +25,11 @@ All commit messages should follow this format:
 
 ```
 feat: Add dark mode toggle button to header
-fix: Correct baseurl in project site configuration
-docs: Update INSTALL.md with Docker troubleshooting
-style: Format all Liquid templates with Prettier
-config: Enable blog section in _config.yml
-chore: Update Jekyll dependencies with bundle update --all
+fix: Correct link in the navigation menu
+docs: Update README with preview instructions
+style: Tidy up the blog template
+config: Show more posts on the homepage
+chore: Update Hugo version
 ```
 
 ## Staging Changes
@@ -40,7 +40,7 @@ chore: Update Jekyll dependencies with bundle update --all
 
 **Always obey the project's [`.gitignore`](../.gitignore) file.** It prevents the accidental commit of:
 
-- Build outputs (`_site/`, `.jekyll-cache/`)
+- Build outputs (`public/`, `resources/`)
 - Dependencies (`node_modules/`, `vendor/`)
 - OS-specific files (`.DS_store`)
 - Editor temporary files (`.idea/`, `.swp`, `.swo`)

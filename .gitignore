@@ -11,12 +11,6 @@
 assets/rendercv/rendercv_output/*.typ
 node_modules/
 
-# Left over from the old Jekyll version of the site
-_site
-.jekyll-cache
-.tweet-cache
-Gemfile.lock
-
 # Internal AI/agent instructions and editorial workflow
 CLAUDE.md
 AGENTS.md

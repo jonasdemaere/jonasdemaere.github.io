@@ -28,7 +28,7 @@ Open http://localhost:1313. The page refreshes each time you save a file. Press 
 | An appearance | Create `content/news/2027-01-31-my-title.md` |
 | A winery | Add an entry to `data/wineries.yml` |
 | A publication | Add an entry to `data/publications.yml` |
-| Resume changes | Edit `data/cv.yml` |
+| Resume changes | Edit `data/cv.yml`. The PDF behind the icon is a separate file: put the new one in `assets/pdf/` and update `cv_pdf` in `content/cv.md`. |
 
 Posts dated in the future are not published until a build runs on or after that date. To see them locally, use `hugo server --buildFuture`.
 
@@ -58,5 +58,3 @@ Commit and push to `main`. GitHub builds the site and publishes it within a few 
 | `layouts/` | Page templates |
 | `static/` | Files copied as they are, such as `robots.txt` and `llms.txt` |
 | `hugo.toml` | Site settings and navigation menu |
-
-The last version built with Jekyll is saved under the Git tag `jekyll-final`.

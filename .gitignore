@@ -7,8 +7,6 @@
 .gemini/
 .DS_store
 .idea
-.venv
-assets/rendercv/rendercv_output/*.typ
 node_modules/
 
 # Internal AI/agent instructions and editorial workflow

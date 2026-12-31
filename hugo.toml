@@ -125,7 +125,7 @@ target = "static"
 [[module.mounts]]
 source = "assets"
 target = "static/assets"
-files = ["! css/main.css", "! rendercv/*.yaml", "**"]
+files = ["! css/main.css", "**"]
 [[module.mounts]]
 source = "assets"
 target = "assets/assets"

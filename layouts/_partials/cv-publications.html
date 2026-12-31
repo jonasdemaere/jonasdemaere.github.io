@@ -1,0 +1,47 @@
+{{- $years := slice -}}
+{{- range hugo.Data.publications }}{{ $years = $years | append .year }}{{ end -}}
+<div class="publications">
+  {{ range $year := $years | uniq -}}
+  <h2 class="bibliography">{{ $year }}</h2>
+  <ol class="bibliography">
+    {{ range where hugo.Data.publications "year" $year -}}
+    <li>
+      <div class="row">
+        <div class="col col-sm-2 abbr">
+          <abbr class="badge rounded w-100">{{ .abbr }}</abbr>
+          {{ with .preview -}}
+          <figure>
+            <picture>
+              <img src="/assets/img/publication_preview/{{ . }}" class="preview z-depth-1 rounded" width="100%" height="auto" alt="{{ . }}" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+            </picture>
+          </figure>
+          {{- end }}
+        </div>
+        <div id="{{ .id }}" class="col-sm-8">
+          <div class="title">{{ .title }}</div>
+          <div class="author">
+            {{- $n := len .authors -}}
+            {{- range $i, $a := .authors -}}
+              {{- if and $i (eq (add $i 1) $n) }}{{ if gt $n 2 }},{{ end }} and {{ else if $i }}, {{ end -}}
+              {{- if eq $a site.Title }}<em>{{ $a }}</em>{{ else }}{{ $a }}{{ end -}}
+            {{- end -}}
+          </div>
+          <div class="periodical"><em>{{ .venue }}</em>, {{ .year }}</div>
+          <div class="periodical"></div>
+          <div class="links">
+            {{ with .doi }}<a href="https://doi.org/{{ . }}" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a>{{ end }}
+            {{ with .html }}<a href="{{ . }}" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>{{ end }}
+            {{ with .website }}<a href="{{ . }}" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a>{{ end }}
+          </div>
+          {{ if .dimensions -}}
+          <div class="badges">
+            <span class="__dimensions_badge_embed__" data-doi="{{ .doi }}" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </li>
+    {{ end -}}
+  </ol>
+  {{ end -}}
+</div>

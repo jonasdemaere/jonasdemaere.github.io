@@ -1,0 +1,1 @@
+{{- partial "figure.html" (dict "path" (strings.TrimPrefix "/" (.Get "path")) "class" (.Get "class" | default "img-fluid rounded z-depth-1") "alt" (.Get "alt") "loading" (.Get "loading") "sizes" (.Get "sizes") "caption" (.Get "caption")) -}}

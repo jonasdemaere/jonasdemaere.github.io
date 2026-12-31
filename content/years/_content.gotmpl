@@ -1,0 +1,8 @@
+{{- /* Creates one archive page per year (/blog/2026/) from the post filenames. */ -}}
+{{- $years := dict -}}
+{{- range os.ReadDir "content/blog" -}}
+  {{- with findRE `^[0-9]{4}` .Name 1 -}}{{- $years = merge $years (dict (index . 0) true) -}}{{- end -}}
+{{- end -}}
+{{- range $year, $_ := $years -}}
+  {{- $.AddPage (dict "path" $year "title" $year "url" (printf "/blog/%s/" $year) "params" (dict "year" (int $year))) -}}
+{{- end -}}

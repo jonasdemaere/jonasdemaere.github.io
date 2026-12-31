@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $th := "cursor:pointer; user-select:none; white-space:nowrap;" -}}
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="post-description">{{ .Description }}</p>
+  </header>
+  <article>
+    {{ .Content }}
+    <p id="winery-stats" style="margin-top: -0.5rem; color: var(--global-text-color-light); font-size: 0.9rem;"></p>
+    {{- $data := slice }}
+    {{- range hugo.Data.wineries }}
+      {{- $data = $data | append (dict "name" .name "country" .country "region" .region "date_visited" .date_visited "lat" .lat "lng" .lng "notes" (.notes | default "")) }}
+    {{- end }}
+    <script id="wineries-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+    <div id="wineries-map" style="position: relative; height: 420px; width: 100%; border-radius: 8px; margin-bottom: 2rem; overflow: hidden; z-index: 0;"></div>
+    <script defer src="{{ partial "file.html" "assets/js/wineries-map.js" }}"></script>
+    <div style="margin-bottom: 0.75rem;">
+      <input id="winery-filter" type="text" placeholder="Filter wineries…" class="form-control form-control-sm" style="max-width: 300px;">
+    </div>
+    <table id="wineries-table" class="table table-hover table-sm">
+      <thead>
+        <tr>
+          {{ range $i, $name := slice "Winery" "Country" "Region" "Date Visited" -}}
+          <th data-col="{{ $i }}" style="{{ $th | safeCSS }}">{{ $name }} <span class="sort-icon">↕</span></th>
+          {{ end -}}
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $i, $w := hugo.Data.wineries -}}
+        <tr data-index="{{ $i }}">
+          <td><strong>{{ .name }}</strong></td>
+          <td>{{ .country }}</td>
+          <td>{{ .region }}</td>
+          <td>{{ .date_visited }}</td>
+        </tr>
+        {{ end -}}
+      </tbody>
+    </table>
+  </article>
+</div>
+{{ end }}

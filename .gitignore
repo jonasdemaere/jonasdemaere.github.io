@@ -1,22 +1,21 @@
-_site
-.bundle
+/public/
+/resources/
+.hugo_build.lock
 /*.png
 .claude/settings.local.json
 .playwright-mcp/
 .gemini/
 .DS_store
 .idea
-.jekyll-cache
-.jekyll-metadata
-.ruby-version
-.sass-cache
-.tweet-cache
 .venv
-assets/libs/
 assets/rendercv/rendercv_output/*.typ
-Gemfile.lock
 node_modules/
-vendor
+
+# Left over from the old Jekyll version of the site
+_site
+.jekyll-cache
+.tweet-cache
+Gemfile.lock
 
 # Internal AI/agent instructions and editorial workflow
 CLAUDE.md

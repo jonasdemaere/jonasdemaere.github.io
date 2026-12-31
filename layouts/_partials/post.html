@@ -1,0 +1,21 @@
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="post-meta">Created on {{ .Date.Format "January 02, 2006" }}{{ with .Params.author }} by {{ . }}{{ end }}{{ if gt .Lastmod .Date }}, last updated on {{ .Lastmod.Format "January 02, 2006" }}{{ end }}</p>
+    {{ partial "post-tags.html" . }}
+  </header>
+  <article class="post-content">
+    <div id="markdown-content">
+      {{ .Content }}
+    </div>
+  </article>
+  {{ if eq .Section "blog" -}}
+  <br><hr><br>
+  <ul class="list-disc pl-8"></ul>
+  <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2>
+  <p class="mb-2">Here are some more articles you might like to read next:</p>
+  {{ range first site.Params.relatedPosts (where (where site.RegularPages "Section" "blog").ByDate.Reverse "RelPermalink" "ne" .RelPermalink) -}}
+  <li class="my-2"><a class="text-pink-700 underline font-semibold hover:text-pink-800" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{ end -}}
+  {{ end -}}
+</div>

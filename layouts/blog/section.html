@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $p := .Paginator -}}
+<div class="post">
+  <div class="header-bar">
+    <h1></h1>
+    <h2>{{ site.Params.blogDescription }}</h2>
+  </div>
+  <div class="tag-category-list">
+    <ul class="p-0 m-0">
+      {{ range $i, $t := site.Params.displayTags }}{{ if $i }}<p>&bull;</p>{{ end }}
+      <li><i class="fa-solid fa-hashtag fa-sm"></i> <a href="/blog/tag/{{ urlize $t }}">{{ $t }}</a></li>
+      {{ end }}
+      <p>&bull;</p>
+      {{ range $i, $c := site.Params.displayCategories }}{{ if $i }}<p>&bull;</p>{{ end }}
+      <li><i class="fa-solid fa-tag fa-sm"></i> <a href="/blog/category/{{ urlize $c }}">{{ $c }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+  <ul class="post-list">
+    {{ range $p.Pages -}}
+    <li>
+      {{ if .Params.thumbnail }}<div class="row"><div class="col-sm-9">{{ end -}}
+      <h3><a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description }}</p>
+      <p class="post-meta">{{ add (div (len (findRE `\S+` .Content)) 180) 1 }} min read &nbsp; &middot; &nbsp; {{ .Date.Format "January 02, 2006" }}</p>
+      {{ partial "post-tags.html" . }}
+      {{ with .Params.thumbnail }}</div><div class="col-sm-3"><img class="card-img" src="{{ . }}" style="object-fit: cover; height: 90%" alt="image"></div></div>{{ end }}
+    </li>
+    {{ end -}}
+  </ul>
+  {{ if gt $p.TotalPages 1 -}}
+  <nav aria-label="Blog page navigation">
+    <ul class="pagination pagination-lg justify-content-center">
+      <li class="page-item{{ if not $p.HasPrev }} disabled{{ end }}">
+        <a class="page-link" href="{{ if $p.HasPrev }}{{ $p.Prev.URL }}{{ end }}" tabindex="-1" aria-disabled="{{ not $p.HasPrev }}">&lt;</a>
+      </li>
+      {{- /* Show at most five page numbers around the current page */}}
+      {{- $first := math.Max 1 (math.Min (sub $p.PageNumber 1) (sub $p.TotalPages 4)) }}
+      {{ range $p.Pagers -}}
+      {{ if and (ge .PageNumber $first) (lt .PageNumber (add $first 5)) -}}
+      <li class="page-item{{ if eq .PageNumber $p.PageNumber }} active{{ end }}">
+        <a class="page-link" href="{{ .URL }}" title="blog{{ if gt .PageNumber 1 }} - page {{ .PageNumber }}{{ end }}">{{ .PageNumber }}</a>
+      </li>
+      {{ end -}}
+      {{ end -}}
+      <li class="page-item{{ if not $p.HasNext }} disabled{{ end }}">
+        <a class="page-link" href="{{ if $p.HasNext }}{{ $p.Next.URL }}{{ end }}">&gt;</a>
+      </li>
+    </ul>
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

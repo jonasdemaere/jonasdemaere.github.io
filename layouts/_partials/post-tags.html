@@ -1,0 +1,11 @@
+{{- /* Year, tags and categories below a post title */ -}}
+<p class="post-tags">
+  {{ $year := .Date.Format "2006" -}}
+  {{ if eq .Section "blog" -}}
+  <a href="/blog/{{ $year }}"><i class="fa-solid fa-calendar fa-sm"></i> {{ $year }} </a>
+  {{- with .Params.tags }} &nbsp; &middot; &nbsp; {{ range $i, $t := . }}{{ if $i }} &nbsp; {{ end }}<a href="/blog/tag/{{ urlize $t }}"><i class="fa-solid fa-hashtag fa-sm"></i> {{ $t }}</a>{{ end }}{{ end }}
+  {{- with .Params.categories }} &nbsp; &middot; &nbsp; {{ range $i, $c := . }}{{ if $i }} &nbsp; {{ end }}<a href="/blog/category/{{ urlize $c }}"><i class="fa-solid fa-tag fa-sm"></i> {{ $c }}</a>{{ end }}{{ end }}
+  {{- else -}}
+  <i class="fa-solid fa-calendar fa-sm"></i> {{ $year }}
+  {{- end }}
+</p>

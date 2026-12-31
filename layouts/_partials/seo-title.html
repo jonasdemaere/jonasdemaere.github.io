@@ -1,0 +1,7 @@
+{{- $t := "" -}}
+{{- if .IsHome -}}
+  {{- $t = site.Title -}}
+{{- else -}}
+  {{- $t = printf "%s | %s" (partial "page-title.html" .) site.Title -}}
+{{- end -}}
+{{- return $t -}}

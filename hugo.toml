@@ -1,0 +1,131 @@
+# Site settings for jonasdemaere.com
+# Preview locally:  hugo server   ->  http://localhost:1313
+
+baseURL = "https://jonasdemaere.com/"
+title = "Jonas De Maere"
+locale = "en"
+timeZone = "UTC"
+enableRobotsTXT = false # robots.txt is a plain file in static/
+disableKinds = ["taxonomy"] # no overview pages such as /tags/
+
+[pagination]
+disableAliases = true
+
+[params]
+firstName = "Jonas"
+lastName = "De Maere"
+description = "Jonas De Maere, PhD — Founder and CEO of Vintaflow, wine supply chain strategist, and former wine buyer for US and European retailers. Expert in multi-echelon inventory optimization, demand forecasting, and the alcoholic beverage industry."
+keywords = "Jonas De Maere, Vintaflow, wine supply chain, beverage industry forecasting, wine import USA, alcoholic beverage supply chain, supply chain SaaS, wine distribution, wine buying, personal website"
+ogImage = "/assets/img/jonas-de-maere.jpg"
+googleAnalytics = "G-MTQ94XTXL4"
+contactNote = "Follow along or reach out — always happy to connect."
+blogDescription = "Thoughts on wine, supply chain, data, and governance"
+displayTags = ["wine", "vintaflow", "data"] # shown at the top of the blog
+displayCategories = ["wine", "insights", "supply chain"]
+relatedPosts = 5
+postsPerPage = 10
+imageWidths = [480, 800, 1400]
+# Order of the sections on the resume page. Sections not listed here come last.
+cvSections = ["Education", "Certificates", "Publications", "Skills", "Languages"]
+
+# ---- Navigation -------------------------------------------------------------
+[[menus.main]]
+name = "about"
+url = "/"
+weight = 1
+[[menus.main]]
+name = "resume"
+url = "/cv/"
+weight = 2
+[[menus.main]]
+name = "blog"
+url = "/blog/"
+weight = 3
+[[menus.main]]
+name = "appearances"
+url = "/appearances/"
+weight = 4
+[[menus.main]]
+name = "wineries"
+url = "/wineries/"
+weight = 5
+[[menus.main]]
+name = "contact"
+url = "/contact/"
+weight = 6
+
+# ---- Dates and web addresses ------------------------------------------------
+# The date and the address of a post come from its filename:
+#   content/blog/2026-11-21-my-title.md  ->  /blog/2026/my-title/
+# "dateOverride" in a file wins over the filename; it then also needs a "slug" (blog only).
+[frontmatter]
+date = ["dateOverride", ":filename"]
+lastmod = ["lastmod", "dateOverride", ":filename"]
+
+[taxonomies]
+tag = "tags"
+category = "categories"
+
+[permalinks.page]
+blog = "/blog/:year/:slug/"
+news = "/news/:contentbasename/"
+[permalinks.term]
+tags = "/blog/tag/:slug/"
+categories = "/blog/category/:slug/"
+
+# ---- Files generated next to the pages --------------------------------------
+[mediaTypes."application/atom+xml"]
+suffixes = ["xml"]
+
+[outputFormats.feed]
+mediaType = "application/atom+xml"
+baseName = "feed"
+isPlainText = true
+notAlternative = true
+
+[outputFormats.searchdata]
+mediaType = "text/javascript"
+path = "assets/js"
+baseName = "search-data"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["html", "feed", "searchdata"]
+section = ["html"]
+term = ["html"]
+
+# ---- Markdown ---------------------------------------------------------------
+[markup.goldmark.renderer]
+unsafe = true # allow HTML inside posts
+[markup.goldmark.parser]
+autoHeadingIDType = "github"
+[markup.highlight]
+noClasses = false
+
+# ---- Folders ----------------------------------------------------------------
+# Everything in assets/ is published unchanged under /assets/. It is mounted a
+# second time so that Hugo can also resize the images and fingerprint the files.
+[module]
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "data"
+target = "data"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+[[module.mounts]]
+source = "archetypes"
+target = "archetypes"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "assets"
+target = "static/assets"
+files = ["! css/main.css", "! rendercv/*.yaml", "**"]
+[[module.mounts]]
+source = "assets"
+target = "assets/assets"

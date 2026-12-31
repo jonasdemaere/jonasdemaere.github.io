@@ -1,0 +1,4 @@
+{{- /* Address of a file in assets/ with a version number, so browsers pick up changes. */ -}}
+{{- $r := resources.Get . -}}
+{{- if not $r }}{{ errorf "File not found: %s" . }}{{ end -}}
+{{- return printf "/%s?v=%s" . (md5 $r.Content) -}}

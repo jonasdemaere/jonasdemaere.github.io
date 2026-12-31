@@ -1,0 +1,5 @@
+{{- /* First 13 words of a title */ -}}
+{{- $w := findRE `\S+` . -}}
+{{- $t := . -}}
+{{- if gt (len $w) 13 }}{{ $t = printf "%s..." (delimit (first 13 $w) " ") }}{{ end -}}
+{{- return $t -}}

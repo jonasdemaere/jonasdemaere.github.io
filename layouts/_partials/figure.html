@@ -1,0 +1,20 @@
+{{- /* Image with smaller WebP versions for smaller screens. Call with a dict: path, class, alt, loading, sizes */ -}}
+{{- $img := resources.Get .path -}}
+{{- if not $img }}{{ errorf "Image not found: %s" .path }}{{ end -}}
+{{- $base := strings.TrimSuffix (path.Ext .path) .path -}}
+{{- $srcset := slice -}}
+{{- $upright := $img | images.Filter images.AutoOrient -}}
+{{- range site.Params.imageWidths -}}
+  {{- $w := math.Min . $upright.Width | int -}}
+  {{- $small := $upright.Resize (printf "%dx webp q85" $w) | resources.Copy (printf "%s-%d.webp" $base .) -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $small.RelPermalink .) -}}
+{{- end -}}
+<figure>
+  <picture>
+    <source class="responsive-img-srcset" srcset="{{ delimit $srcset "," }}" type="image/webp" sizes="{{ .sizes | default "95vw" }}">
+    <img src="/{{ .path }}" class="{{ .class }}" width="100%" height="auto" alt="{{ .alt }}" loading="{{ .loading | default "lazy" }}" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+  {{- with .caption }}
+  <figcaption class="caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- $year := .Params.year -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if eq .Date.Year $year }}{{ $posts = $posts | append . }}{{ end }}{{ end -}}
+{{ partial "archive.html" (dict "icon" "fa-calendar" "title" .Title "text" "an archive of posts from this year" "pages" $posts) }}
+{{ end }}

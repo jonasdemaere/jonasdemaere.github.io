@@ -1,0 +1,14 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range where site.Pages "Kind" "ne" "404" }}
+{{- if .Permalink }}
+  <url><loc>{{ .Permalink }}</loc>{{ if and .IsPage (in (slice "blog" "news") .Section) }}<lastmod>{{ .Lastmod.UTC.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>{{ end }}</url>
+{{- end }}
+{{- end }}
+{{- /* Pages 2, 3, ... of the blog */}}
+{{- $posts := len (where site.RegularPages "Section" "blog") }}
+{{- $blog := (site.GetPage "/blog").Permalink }}
+{{- range seq 2 (math.Ceil (div (float $posts) site.Params.postsPerPage)) }}
+  <url><loc>{{ $blog }}page/{{ . }}/</loc></url>
+{{- end }}
+</urlset>

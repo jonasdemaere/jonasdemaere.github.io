@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title"><span class="font-weight-bold">{{ site.Params.firstName }}</span> {{ site.Params.lastName }}</h1>
+    <p class="desc">{{ .Params.subtitle }}</p>
+  </header>
+  <article>
+    <div class="profile float-right">
+      {{ partial "figure.html" (dict "path" .Params.profileImage "class" "img-fluid z-depth-1 rounded" "alt" .Params.profileAlt "loading" "eager" "sizes" "(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw") }}
+      <div class="more-info"><p>{{ .Params.location }}</p></div>
+    </div>
+    <div class="clearfix">{{ .Content }}</div>
+
+    <h2><a href="/blog/" style="color: inherit">latest posts</a></h2>
+    {{ partial "entry-table.html" (dict "pages" (first .Params.latestPosts (where site.RegularPages "Section" "blog").ByDate.Reverse) "scroll" true) }}
+
+    <h2><a href="/appearances/" style="color: inherit">appearances</a></h2>
+    {{ partial "entry-table.html" (dict "pages" (first .Params.latestAppearances (where site.RegularPages "Section" "news").ByDate.Reverse) "scroll" true) }}
+
+    <div class="social">
+      {{- $s := hugo.Data.socials }}
+      <div class="contact-icons">
+        <a href="/feed.xml" title="Rss icon"><i class="fa-solid fa-square-rss"></i></a>
+        <a href="https://www.linkedin.com/in/{{ $s.linkedin_username }}" title="Linkedin username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://twitter.com/{{ $s.x_username }}" title="X username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://instagram.com/{{ $s.instagram_id }}" title="Instagram id" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      <div class="contact-note">{{ site.Params.contactNote }}</div>
+    </div>
+  </article>
+</div>
+{{ end }}

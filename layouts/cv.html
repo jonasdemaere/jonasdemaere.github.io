@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv.cv -}}
+<div class="row">
+  <div class="col-sm-3"><nav id="toc-sidebar" class="sticky-top"></nav></div>
+  <div class="col-sm-9">
+    <div class="post">
+      <header class="post-header">
+        <h1 class="post-title">{{ .Title }} <a href="{{ .Params.cv_pdf }}" target="_blank" rel="noopener noreferrer" class="float-right"><i class="fa-solid fa-file-pdf"></i></a></h1>
+        <p class="post-description">{{ .Description }}</p>
+      </header>
+      <article>
+        <div class="cv">
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Contact Information</h3>
+            <table class="table table-cv table-sm table-borderless">
+              {{ range slice (slice "Name" $cv.name) (slice "Professional Title" $cv.label) (slice "Email" $cv.email) (slice "Phone" $cv.phone) (slice "Website" $cv.website) -}}
+              {{ if index . 1 -}}
+              <tr>
+                <td class="p-1 pr-2 font-weight-bold"><b>{{ index . 0 }}</b></td>
+                <td class="p-1 pl-2 font-weight-light">{{ index . 1 }}</td>
+              </tr>
+              {{ end -}}
+              {{ end -}}
+            </table>
+          </div>
+          {{ with $cv.summary -}}
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Professional Summary</h3>
+            <p>{{ . | markdownify }}</p>
+          </div>
+          {{ end -}}
+          {{- $names := slice "Experience" -}}
+          {{- $names = $names | append site.Params.cvSections -}}
+          {{- range $name, $_ := $cv.sections }}{{ if and (ne $name "Volunteer") (not (in $names $name)) }}{{ $names = $names | append $name }}{{ end }}{{ end -}}
+          {{ range $name := $names -}}
+          {{- $entries := index $cv.sections $name -}}
+          {{- if eq $name "Experience" }}{{ with $cv.sections.Volunteer }}{{ $entries = $entries | append . }}{{ end }}{{ end -}}
+          {{ if $entries -}}
+          <a class="anchor" id="{{ $name | anchorize }}"></a>
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">{{ $name }}</h3>
+            <div>
+              {{ if in (slice "Experience" "Education") $name -}}
+              {{ partial "cv-entries.html" (dict "entries" $entries) }}
+              {{- else if eq $name "Publications" -}}
+              {{ partial "cv-publications.html" . }}
+              {{- else if eq $name "Certificates" -}}
+              <ul class="card-text font-weight-light list-group list-group-flush">
+                {{ range $entries -}}
+                <li class="list-group-item">{{ with .icon }}<i class="{{ . }}"></i> {{ end }}<strong>{{ .name }}</strong>{{ with .issuer }} - <em>{{ . }}</em>{{ end }}{{ with .date }} ({{ index (split (string .) "-") 0 }}){{ end }}</li>
+                {{ end -}}
+              </ul>
+              {{- else if eq $name "Skills" -}}
+              <div class="card-text font-weight-light">
+                {{ range $entries -}}
+                <div class="skill-item" style="padding: 0.5rem 0">{{ with .icon }}<i class="{{ . }}"></i> {{ end }}<strong>{{ .name }}:</strong> {{ .keywords }}</div>
+                {{ end -}}
+              </div>
+              {{- else if eq $name "Languages" -}}
+              <div class="card-text font-weight-light">
+                {{ range $entries -}}
+                <div class="language-item" style="padding: 0.5rem 0"><strong> {{ .name }} :</strong> {{ .summary }}</div>
+                {{ end -}}
+              </div>
+              {{- else -}}
+              {{ errorf "The resume section %q in data/cv.yml has no layout yet. Add one in layouts/cv.html." $name }}
+              {{- end }}
+            </div>
+          </div>
+          {{ end -}}
+          {{ end -}}
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+{{ end }}

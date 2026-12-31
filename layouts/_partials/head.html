@@ -1,0 +1,17 @@
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="{{ partial "file.html" "assets/css/bootstrap.min.css" }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+<!-- Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+<!-- Code highlighting (theme.js switches between the light and dark version) -->
+<link rel="stylesheet" href="{{ partial "file.html" "assets/css/jekyll-pygments-themes-github.css" }}" media="" id="highlight_theme_light">
+{{ if eq .Layout "cv" }}<link rel="stylesheet" href="{{ partial "file.html" "assets/css/bootstrap-toc.min.css" }}">{{ end }}
+<!-- Site styles -->
+{{ $css := resources.Get "assets/css/main.css" | minify | resources.Copy "assets/css/main.css" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ md5 $css.Content }}">
+<!-- Light and dark mode -->
+<script src="{{ partial "file.html" "assets/js/theme.js" }}"></script>
+<link rel="stylesheet" href="{{ partial "file.html" "assets/css/jekyll-pygments-themes-native.css" }}" media="none" id="highlight_theme_dark">
+<script>initTheme();</script>
+{{ if .Params.map }}<link rel="stylesheet" href="/assets/libraries/leaflet/1.9.4/leaflet.min.css">{{ end }}

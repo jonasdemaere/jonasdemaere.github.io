@@ -1,0 +1,28 @@
+# Academic publications shown on the resume page, newest first.
+- id: de2014board
+  abbr: CGIR
+  title: "Board capital and the downward spiral: Antecedents of bankruptcy in a sample of unlisted firms"
+  authors: [Jonas De Maere, Ann Jorissen, Lorraine M Uhlaner]
+  venue: "Corporate Governance: An International Review"
+  year: 2014
+  doi: 10.1111/corg.12073
+  html: https://onlinelibrary.wiley.com/doi/abs/10.1111/corg.12073
+  preview: cgir_2014.png
+  dimensions: true
+
+- id: de2013board
+  abbr: AOM
+  title: "Board roles in private firms: the influence of information on board task performance"
+  authors: [Jonas De Maere, Ann Jorissen, Gerwin van der Laan]
+  venue: In Academy of Management Proceedings
+  year: 2013
+  doi: 10.5465/ambpp.2013.15362abstract
+  dimensions: true
+
+- id: de2013essays
+  abbr: Thesis
+  title: "Essays on Corporate Governance in Belgian Private Firms: Determinants of Board and Firm-level Outcomes"
+  authors: [Jonas De Maere]
+  venue: Universiteit Antwerpen
+  year: 2013
+  website: https://repository.uantwerpen.be/

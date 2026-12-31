@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{- if eq .Data.Plural "tags" -}}
+{{ partial "archive.html" (dict "icon" "fa-hashtag" "title" .Data.Term "text" "an archive of posts with this tag" "pages" .Pages.ByDate.Reverse) }}
+{{- else -}}
+{{ partial "archive.html" (dict "icon" "fa-tag" "title" .Data.Term "text" "an archive of posts in this category" "pages" .Pages.ByDate.Reverse) }}
+{{- end -}}
+{{ end }}

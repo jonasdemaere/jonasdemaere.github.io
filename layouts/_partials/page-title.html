@@ -1,0 +1,7 @@
+{{- $t := .Title -}}
+{{- if eq .Kind "404" -}}{{- $t = "Page not found" -}}{{- end -}}
+{{- if eq .Kind "term" -}}{{- $t = .Data.Term -}}{{- end -}}
+{{- with .Store.Get "pageNumber" -}}
+  {{- if gt . 1 -}}{{- $t = printf "%s - page %d" $t . -}}{{- end -}}
+{{- end -}}
+{{- return $t -}}

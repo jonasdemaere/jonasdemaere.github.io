@@ -8,17 +8,15 @@ His work sits at the intersection of data, strategy, and relationships — trans
 
 - [About](https://jonasdemaere.com/): Biography and professional summary
 - [CV](https://jonasdemaere.com/cv/): Full curriculum vitae — education, work history, skills, and languages
-- [Projects](https://jonasdemaere.com/projects/): Current and past projects including Vintaflow
 
 ## Blog
 
 - [Blog](https://jonasdemaere.com/blog/): Articles on wine, supply chain, and data analytics
-- [News](https://jonasdemaere.com/news/): Latest updates and announcements
+- [Appearances](https://jonasdemaere.com/appearances/): Media mentions, judging panels, interviews, and industry appearances
 
 ## Wine
 
 - [Wineries](https://jonasdemaere.com/wineries/): Curated winery tracker with tasting notes and visit logs
-- [Books](https://jonasdemaere.com/books/): Wine and business books with reviews
 
 ## Contact
 

@@ -1,1 +1,181 @@
-!function(){"use strict";function e(e,t){return e.cells[t].textContent.trim().toLowerCase()}function t(){var t=v.slice();g.col>=0&&t.sort(function(t,n){var r=e(t,g.col),o=e(n,g.col);return r<o?g.asc?-1:1:r>o?g.asc?1:-1:0}),t.forEach(function(e){p.appendChild(e);var t=e.textContent.toLowerCase();e.style.display=y&&!t.includes(y)?"none":""}),document.querySelectorAll("#wineries-table thead th").forEach(function(e,t){var n=e.querySelector(".sort-icon");n&&(n.textContent=t===g.col?g.asc?"\u2191":"\u2193":"\u2195")})}var n=document.getElementById("wineries-data");if(n){var r;try{r=JSON.parse(n.textContent)}catch(e){return}var o=document.getElementById("winery-stats");if(o){var a=r.length,i=new Set(r.map(function(e){return e.country})).size,c=new Set(r.map(function(e){return e.region})).size;o.innerHTML="<strong>"+a+" wineries visited</strong> across <strong>"+i+" "+(1===i?"country":"countries")+"</strong> and <strong>"+c+" "+(1===c?"region":"regions")+"</strong>."}var l=L.map("wineries-map",{scrollWheelZoom:!1});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"wineries-basemap",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(l);var s={radius:8,fillColor:"#8b1a1a",color:"#fff",weight:2,opacity:1,fillOpacity:.85},u=[];r.forEach(function(e,t){if(null!=e.lat&&null!=e.lng){var n=L.circleMarker([e.lat,e.lng],s),r="<strong>"+e.name+"</strong><br>"+e.region+", "+e.country+(e.date_visited?"<br><small>Visited: "+e.date_visited+"</small>":"")+(e.notes?"<br><em>"+e.notes+"</em>":"");n.bindPopup(r),n.addTo(l),u.push({marker:n,index:t})}});var d=null;if(u.length>0){var f=L.featureGroup(u.map(function(e){return e.marker}));d=f.getBounds().pad(.2),l.fitBounds(d)}else l.setView([20,0],2);setTimeout(function(){l.invalidateSize()},100);var m=null;document.querySelectorAll("#wineries-table tbody tr").forEach(function(e){e.style.cursor="pointer",e.addEventListener("click",function(){if(m===e)return e.classList.remove("table-active"),m=null,l.closePopup(),void(d&&l.fitBounds(d,{animate:!0}));var t=parseInt(e.getAttribute("data-index"),10),n=u.find(function(e){return e.index===t});n&&(l.setView(n.marker.getLatLng(),12,{animate:!0}),n.marker.openPopup(),document.querySelectorAll("#wineries-table tbody tr").forEach(function(e){e.classList.remove("table-active")}),e.classList.add("table-active"),m=e)})}),u.forEach(function(e){e.marker.on("click",function(){e.marker.openPopup()})});var p=document.querySelector("#wineries-table tbody"),v=Array.from(p.querySelectorAll("tr")),y="",g={col:3,asc:!1};document.querySelectorAll("#wineries-table thead th").forEach(function(e,n){e.addEventListener("click",function(){g.col===n?g.asc=!g.asc:(g.col=n,g.asc=!0),t()})});var h=document.getElementById("winery-filter");h&&h.addEventListener("input",function(){y=h.value.toLowerCase(),t()}),t()}}();
+/* Wineries map initialization
+ * Reads winery data injected as JSON by the page template,
+ * renders Leaflet markers, and wires up table-row ↔ pin interaction.
+ *
+ * NOTE: loaded with `defer`, so DOM is already ready when this runs.
+ * Do NOT wrap in DOMContentLoaded — that event has already fired.
+ */
+(function () {
+  "use strict";
+
+  var dataEl = document.getElementById("wineries-data");
+  if (!dataEl) return;
+
+  var wineries;
+  try {
+    wineries = JSON.parse(dataEl.textContent);
+  } catch (e) {
+    return;
+  }
+
+  // Dynamic stats summary
+  var statsEl = document.getElementById("winery-stats");
+  if (statsEl) {
+    var count = wineries.length;
+    var countries = new Set(wineries.map(function (w) { return w.country; })).size;
+    var regions = new Set(wineries.map(function (w) { return w.region; })).size;
+    statsEl.innerHTML =
+      "<strong>" + count + " wineries visited</strong> across " +
+      "<strong>" + countries + " " + (countries === 1 ? "country" : "countries") + "</strong> and " +
+      "<strong>" + regions + " " + (regions === 1 ? "region" : "regions") + "</strong>.";
+  }
+
+  var map = L.map("wineries-map", { scrollWheelZoom: false });
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    className: "wineries-basemap",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  // Wine-red circle markers
+  var markerStyle = {
+    radius: 8,
+    fillColor: "#8b1a1a",
+    color: "#fff",
+    weight: 2,
+    opacity: 1,
+    fillOpacity: 0.85,
+  };
+
+  var markers = [];
+
+  wineries.forEach(function (w, i) {
+    if (w.lat == null || w.lng == null) return;
+
+    var marker = L.circleMarker([w.lat, w.lng], markerStyle);
+
+    var popupHtml =
+      "<strong>" +
+      w.name +
+      "</strong><br>" +
+      w.region +
+      ", " +
+      w.country +
+      (w.date_visited ? "<br><small>Visited: " + w.date_visited + "</small>" : "") +
+      (w.notes ? "<br><em>" + w.notes + "</em>" : "");
+
+    marker.bindPopup(popupHtml);
+    marker.addTo(map);
+    markers.push({ marker: marker, index: i });
+  });
+
+  // Fit map to all markers, then force a size recalculation
+  var initialBounds = null;
+  if (markers.length > 0) {
+    var group = L.featureGroup(
+      markers.map(function (m) {
+        return m.marker;
+      })
+    );
+    initialBounds = group.getBounds().pad(0.2);
+    map.fitBounds(initialBounds);
+  } else {
+    map.setView([20, 0], 2);
+  }
+
+  // invalidateSize ensures Leaflet redraws after any layout shifts
+  setTimeout(function () {
+    map.invalidateSize();
+  }, 100);
+
+  // Table row → map: pan to marker and open popup; click again to reset
+  var activeRow = null;
+  document.querySelectorAll("#wineries-table tbody tr").forEach(function (row) {
+    row.style.cursor = "pointer";
+    row.addEventListener("click", function () {
+      if (activeRow === row) {
+        // Deselect: zoom back out to full view
+        row.classList.remove("table-active");
+        activeRow = null;
+        map.closePopup();
+        if (initialBounds) map.fitBounds(initialBounds, { animate: true });
+        return;
+      }
+      var idx = parseInt(row.getAttribute("data-index"), 10);
+      var entry = markers.find(function (m) {
+        return m.index === idx;
+      });
+      if (!entry) return;
+      map.setView(entry.marker.getLatLng(), 12, { animate: true });
+      entry.marker.openPopup();
+      document.querySelectorAll("#wineries-table tbody tr").forEach(function (r) {
+        r.classList.remove("table-active");
+      });
+      row.classList.add("table-active");
+      activeRow = row;
+    });
+  });
+
+  // Map pin → open popup only (no table scroll or highlight)
+  markers.forEach(function (m) {
+    m.marker.on("click", function () {
+      m.marker.openPopup();
+    });
+  });
+
+  // Table sort & filter
+  var tbody = document.querySelector("#wineries-table tbody");
+  var allRows = Array.from(tbody.querySelectorAll("tr"));
+  var currentQuery = "";
+  var currentSort = { col: 3, asc: false };
+
+  function getCellText(row, col) {
+    return row.cells[col].textContent.trim().toLowerCase();
+  }
+
+  function render() {
+    var sorted = allRows.slice();
+    if (currentSort.col >= 0) {
+      sorted.sort(function (a, b) {
+        var aText = getCellText(a, currentSort.col);
+        var bText = getCellText(b, currentSort.col);
+        if (aText < bText) return currentSort.asc ? -1 : 1;
+        if (aText > bText) return currentSort.asc ? 1 : -1;
+        return 0;
+      });
+    }
+    sorted.forEach(function (row) {
+      tbody.appendChild(row);
+      var text = row.textContent.toLowerCase();
+      row.style.display = currentQuery && !text.includes(currentQuery) ? "none" : "";
+    });
+    document.querySelectorAll("#wineries-table thead th").forEach(function (th, i) {
+      var icon = th.querySelector(".sort-icon");
+      if (!icon) return;
+      icon.textContent = i === currentSort.col ? (currentSort.asc ? "↑" : "↓") : "↕";
+    });
+  }
+
+  document.querySelectorAll("#wineries-table thead th").forEach(function (th, i) {
+    th.addEventListener("click", function () {
+      if (currentSort.col === i) {
+        currentSort.asc = !currentSort.asc;
+      } else {
+        currentSort.col = i;
+        currentSort.asc = true;
+      }
+      render();
+    });
+  });
+
+  var filterInput = document.getElementById("winery-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      currentQuery = filterInput.value.toLowerCase();
+      render();
+    });
+  }
+
+  render();
+})();

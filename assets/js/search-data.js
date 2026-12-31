@@ -426,9 +426,9 @@ ninja.data = [
   },
   {
     id: "social-rss",
-    title: "RSS Feed",
+    title: "Subscribe (RSS)",
     section: "Socials",
-    handler: () => { window.open("/feed.xml", "_blank"); },
+    handler: () => { window.location.href = "/subscribe/"; },
   },
   {
     id: "social-linkedin",

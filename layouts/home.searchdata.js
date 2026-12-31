@@ -21,7 +21,7 @@ ninja.data = [
   {{- partial "search-item.html" (dict "id" (printf "news-%s" (anchorize .Title)) "title" (partial "search-title.html" .Title) "section" "News" "url" .RelPermalink) }}
 {{- end }}
 {{- $s := hugo.Data.socials }}
-{{- partial "search-item.html" (dict "id" "social-rss" "title" "RSS Feed" "section" "Socials" "url" "/feed.xml" "external" true) }}
+{{- partial "search-item.html" (dict "id" "social-rss" "title" "Subscribe (RSS)" "section" "Socials" "url" "/subscribe/") }}
 {{- partial "search-item.html" (dict "id" "social-linkedin" "title" "LinkedIn" "section" "Socials" "url" (printf "https://www.linkedin.com/in/%s" $s.linkedin_username) "external" true) }}
 {{- partial "search-item.html" (dict "id" "social-x" "title" "X" "section" "Socials" "url" (printf "https://twitter.com/%s" $s.x_username) "external" true) }}
 {{- partial "search-item.html" (dict "id" "social-instagram" "title" "Instagram" "section" "Socials" "url" (printf "https://instagram.com/%s" $s.instagram_id) "external" true) }}
